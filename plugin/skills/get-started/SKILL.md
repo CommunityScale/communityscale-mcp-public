@@ -15,6 +15,7 @@ CommunityScale publishes housing and demographic data for US municipalities and 
 - `findLakeTables` and `queryLake` reach what those sources do not: ACS at any geography down to block groups, joins, rankings and calculated columns.
 - `searchDataDictionary` and `describeDataset` say which dataset covers a topic, how current it is and what each variable means. When the question also asks what the variables mean, pass `include_variables` to `searchDataDictionary` and skip `describeDataset`.
 - `getReport` returns the published dashboard report. It is long, so use it only when asked for the report. Like `getForecast`, it takes a `place` name.
+- `sendFeedback` sends the person's feedback to CommunityScale's team: a wrong or missing figure, a tool that did not do what they asked, a bug, or an idea. Show them the message first, and send it only when they agree.
 
 ## Work efficiently
 
@@ -22,7 +23,8 @@ CommunityScale publishes housing and demographic data for US municipalities and 
 - A ranking across every county or block group is one `queryLake` query with ORDER BY and LIMIT. Filter `year`, `layer` and `state` where a table has them, and join `app.geo_search` on `geoid` to name the places.
 - `exploreData` takes `order_by`, such as `["calendar_year"]` for a series or `["permitted_units desc"]` with a limit for the top places.
 - `searchDataDictionary` and `describeDataset` give each dataset's `tables`, the names `queryLake` reads it by.
-- Before you build on a table, check in the data dictionary what its columns measure, in what units and at which geographies. A table with a fitting name may count something else, and one listed for a geography may be empty there, so confirm with a count before you rank.
+- Before you build on a table, check in the data dictionary what its columns measure and in what units: a table with a fitting name may count something else. `findLakeTables`' `holds` field says which layers, years and states a table has, so no count is needed to find out.
+- Act on the hints in a `queryLake` result before you answer.
 - Stop once you have what the question needs.
 
 ## Write the answer
