@@ -176,21 +176,6 @@ The app's [connect page](https://app.communityscale.io/connect) shows the addres
 
 Premium MCP comes with an organization's MCP plan, or CommunityScale can turn it on for an organization. CommunityScale staff connect to the same address and also get the internal tools.
 
-### Workflows
-
-The server offers these [workflows](https://app.communityscale.io/workflows) as prompts, each taking the place to run it for. In Claude they are under the attachment menu's CommunityScale entry. Instant workflows read our computed figures; intensive ones query the data lake's raw tables and come with premium MCP.
-
-| Workflow | What it does | Kind | Premium |
-|---|---|---|---|
-| Housing needs assessment | How many homes a place needs over the next five years, by income and tenure, and who is cost burdened now. | Instant |  |
-| Housing market study | Demand for new rental and for-sale homes by price point, checked against what is listed for rent and sale today. | Intensive | Yes |
-| Affordability gap | What households earn against what homes cost, and how far apart they have grown. | Instant |  |
-| Rent and sale price trends | Asking rents and sale prices from listings, by bedrooms and property type, month by month. | Intensive | Yes |
-| Displacement risk | Who is at risk of being priced out, read from incomes, home prices and cost burden. | Instant |  |
-| Jobs and wages | The jobs located in a place by salary bracket and sector, and the homes those wages can afford. | Intensive | Yes |
-| Population and household forecast | A one-page brief of how a place's population and households are expected to grow. | Instant |  |
-| Compare places | Several places side by side on income, prices, cost burden, growth and supply need. | Instant |  |
-
 ### Studio tools
 
 Build and edit the dashboards you can edit in Studio. For an organization's dashboards, the organization needs premium. Every edit changes a dashboard's private draft, and `getDashboard` gives a preview link for each page. Publishing is done by a person in Studio.
@@ -273,7 +258,7 @@ The ZIP lands in `dist/`, which is not committed.
 
 This repository describes a server whose code is elsewhere, so it is changed by hand whenever the server's tools change. The server's own list is the app's [connect page](https://app.communityscale.io/connect), which is written from the tools themselves, and the guide at [docs.communityscale.io/docs/mcp](https://docs.communityscale.io/docs/mcp). When a tool is added, renamed, or removed, or what it does changes:
 
-- **This README:** the Tools section. The data tools and workflows tables are the guide's, row for row. The Studio tools table follows the connect page's Studio tab, in its groups and order.
+- **This README:** the Tools section. The data tools table is the guide's, row for row. The Studio tools table follows the connect page's Studio tab, in its groups and order.
 - **`plugin/README.md`:** what the plugin can do, and what it sends and stores.
 - **The skills in `plugin/skills/`:** `get-started` teaches the same habits as the data server's own instructions, and `build-dashboards` the same as Studio's, so a change to either set of instructions changes its skill.
 - **`submission/` and `chatgpt/plugin.json`:** the answers and test prompts each directory was given. `submission/README.md` says what has changed on the server since.
