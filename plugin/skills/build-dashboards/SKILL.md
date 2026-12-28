@@ -5,7 +5,7 @@ description: Build or edit a CommunityScale Studio dashboard. Use when asked to 
 
 # Build dashboards in CommunityScale Studio
 
-The Studio tools change dashboards the person can edit in Studio: their own, and an organization's when they may edit it and the organization has premium. Every edit changes the private draft. A person publishes it in Studio, so never say a change is live.
+The Studio tools change dashboards the person can edit in Studio: their own, and an organization's when they may edit it and the organization has premium. Every edit changes the private draft, so do not say a change is live until `publishDashboard` has published it.
 
 ## Read before you write
 
@@ -45,3 +45,4 @@ A dashboard covers one kind of place. Counties bring their municipalities, so fo
 - A tool error gives the reason: a version conflict, an unknown section, a size limit, or a nesting rule. Correct the call and retry it once. Do not repeat a call that failed the same way.
 - After the edits, call `getDashboard` and give the person the preview link of each page you changed. Use the links the tools return and never write one yourself.
 - Say what changed, page by page, and what you could not do.
+- Call `publishDashboard` only when the person asks to publish, after they have seen the preview. Give it the `draft` from `getDashboard`, read after the last edit. If it says the draft has changed, read it again and check with the person before you publish.

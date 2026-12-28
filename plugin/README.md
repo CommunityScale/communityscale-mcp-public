@@ -16,7 +16,7 @@ Ask Claude about housing in any US municipality or county and get figures with t
 - Pages of CommunityScale's live cards, with their settings and comparison communities
 - Your own charts, tables, text, and schedules, with a finding beside its chart
 
-It changes the dashboards you can edit in Studio. For an organization's dashboards, the organization needs premium. Every edit changes a dashboard's private draft, and a person publishes it in Studio.
+It changes the dashboards you can edit in Studio. For an organization's dashboards, the organization needs premium. Every edit changes a dashboard's private draft, which goes live when you ask for it to be published.
 
 ## What it includes
 
