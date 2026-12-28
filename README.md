@@ -178,7 +178,7 @@ Premium MCP comes with an organization's MCP plan, or CommunityScale can turn it
 
 ### Studio tools
 
-Build and edit the dashboards you can edit in Studio. For an organization's dashboards, the organization needs premium. Every edit changes a dashboard's private draft, and `getDashboard` gives a preview link for each page. Publishing is done by a person in Studio.
+Build and edit the dashboards you can edit in Studio. For an organization's dashboards, the organization needs premium. Every edit changes a dashboard's private draft, and `getDashboard` gives a preview link for each page. When you ask, `publishDashboard` puts that draft live.
 
 A dashboard is a set of pages, and each page is an ordered list of sections that each show one card. Live cards are CommunityScale's and follow its data. Static cards hold what you give them: text, tables, schedules, and charts.
 
@@ -191,7 +191,7 @@ A dashboard is a set of pages, and each page is an ordered list of sections that
 | `listDashboards` | The dashboards you can edit here. |
 | `getDashboard` | A dashboard's details and its pages, with each page's sections in reading order, the chart and revision a chart section draws, and a private preview link. |
 | `listOrganizations` | The organizations you can make a dashboard for. |
-| `createDashboard` | Makes a dashboard for a set of places, with a starter page: CommunityScale's core housing cards, a planning update, or blank. It stays a private draft until a person publishes it in Studio. |
+| `createDashboard` | Makes a dashboard for a set of places, with a starter page: CommunityScale's core housing cards, a planning update, or blank. It stays a private draft until it is published. |
 | `updateDashboard` | Changes a dashboard's title, description, places, what its header shows, or its web address before it is first published. |
 | **Pages** | |
 | `listCards` | The cards that can go on a dashboard: CommunityScale's live cards with the settings each one takes, and the static cards already made for it. |
@@ -214,6 +214,8 @@ A dashboard is a set of pages, and each page is an ordered list of sections that
 | `createChart` | Makes a chart, or a new revision of one, from rows you give it. Aggregate first: the tool says how many rows and columns a chart takes. |
 | `placeChart` | Puts a chart on a page as a card, at the end or at a position, with the text that goes with it above the chart or beside it, so a finding and its chart share one card. It can also change a chart card already placed, such as to the chart's new revision. |
 | `archiveChart` | Takes a chart off a dashboard's chart list, or puts it back. A card that already shows the chart keeps drawing it. |
+| **Publishing** | |
+| `publishDashboard` | Replaces the published dashboard with the current draft, for everyone who can open it. It publishes the draft you last read, and nothing if someone has changed it since. |
 
 The data tools read only. `sendFeedback` sends a message, and the Studio tools write to dashboards you can edit. The guide to the data tools is at [docs.communityscale.io/docs/mcp](https://docs.communityscale.io/docs/mcp).
 
@@ -232,7 +234,7 @@ With the Studio tools:
 
 ## Privacy
 
-For each tool call the server collects your CommunityScale user ID, the parameters your AI assistant sends (such as a place name, dataset or query), the tool name, time, duration and outcome, your IP address and a one-way fingerprint of your sign-in token. When you send feedback, it also keeps the message, with your name and email, in our feedback inbox. The Studio tools save what you ask them to write to a dashboard's draft, as the Studio editor does. The server does not collect your prompts, your conversation history or your sign-in token, and it does not store the data the tools return. See the [privacy policy](https://communityscale.com/privacy-policy/).
+For each tool call the server collects your CommunityScale user ID, the parameters your AI assistant sends (such as a place name, dataset or query), the tool name, time, duration and outcome, your IP address and a one-way fingerprint of your sign-in token. When you send feedback, it also keeps the message, with your name and email, in our feedback inbox. The Studio tools save what you ask them to write to a dashboard's draft, as the Studio editor does, and publish it when you ask. The server does not collect your prompts, your conversation history or your sign-in token, and it does not store the data the tools return. See the [privacy policy](https://communityscale.com/privacy-policy/).
 
 ## What is in this repository
 
